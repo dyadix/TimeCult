@@ -397,6 +397,252 @@
               }
             }
           ]
+        },
+        "node2": {
+          "mid": "0000002e",
+          "title": "Migrate the Java build system from Ant to Gradle/Maven",
+          "type": "Task",
+          "children": [
+            {
+              "node1": {
+                "mid": "0000002f",
+                "title": "Initial Ant build file",
+                "type": "Data",
+                "link": "file:main/build.xml"
+              },
+              "node2": {
+                "mid": "00000030",
+                "title": "Use Kotlin DSL",
+                "type": "Requirement"
+              },
+              "node3": {
+                "mid": "00000032",
+                "title": "Keep the current directory layout",
+                "type": "Requirement",
+                "children": [
+                  {
+                    "node1": {
+                      "mid": "00000033",
+                      "title": "Keeping main/{src,resources,test} via custom source paths minimizes git churn and preserves existing paths/links; restructuring to standard layout follows Maven/Gradle conventions with less config.",
+                      "type": "Note",
+                      "crafted_by": "agent"
+                    }
+                  }
+                ]
+              },
+              "node4": {
+                "mid": "00000034",
+                "title": "Resolve dependencies (including OS-specific SWT) from Maven Central  instead of currentl libs expected to be available locally",
+                "type": "Requirement",
+                "children": [
+                  {
+                    "node1": {
+                      "mid": "00000035",
+                      "title": "xmlenc-0.52, iText-5.0.2, JUnit 4, and platform-specific org.eclipse.swt.* artifacts are available on Maven Central; swtcalendar.jar (2008) is not and would remain a local JAR dependency unless replaced. Installed JDKs: 11, 17, 21, 25.",
+                      "type": "Note",
+                      "crafted_by": "agent"
+                    }
+                  }
+                ]
+              },
+              "node5": {
+                "mid": "00000036",
+                "title": "All Ant targets should be migrated, keep main/build.xml during transition.",
+                "type": "Requirement",
+                "children": [
+                  {
+                    "node1": {
+                      "mid": "00000037",
+                      "title": "Current Ant targets include: core build/test/jar + appinfo.properties/build.number + Russian cp1251 conversion; linux-dist (.tar.gz) and win-dist (.zip); Windows Launch4j/InnoSetup/copy-jre; source-package; legacy DocMC/AurigaDoc and SourceForge SCP upload.",
+                      "type": "Note",
+                      "crafted_by": "agent"
+                    }
+                  }
+                ]
+              },
+              "node6": {
+                "mid": "00000038",
+                "title": "Initialize Gradle Wrapper and root Kotlin DSL build skeleton",
+                "type": "Step",
+                "crafted_by": "agent",
+                "children": [
+                  {
+                    "node1": {
+                      "mid": "00000039",
+                      "title": "Bootstrap a modern Gradle Wrapper (compatible with installed JDK 17/25, replacing system Gradle 4.4.1) at the repository root with settings.gradle.kts, build.gradle.kts, and gradle.properties. Apply java and application plugins (mainClass \u003d net.sf.timecult.TimeTracker), configure Java 17 toolchain, and load environment-specific properties (deploy.dir, launch4j.dir, innosetup.dir, jre.dir, aurigadoc.dir, sf.user, sf.pass) from Gradle properties with fallback to main/local.build.properties.",
+                      "type": "Note",
+                      "crafted_by": "agent"
+                    },
+                    "node2": {
+                      "mid": "0000003a",
+                      "title": "Local build properties template",
+                      "type": "Data",
+                      "link": "file:main/build.properties",
+                      "crafted_by": "agent"
+                    }
+                  }
+                ]
+              },
+              "node7": {
+                "mid": "0000003b",
+                "title": "Configure existing main/ source sets and Maven Central dependencies",
+                "type": "Step",
+                "crafted_by": "agent",
+                "children": [
+                  {
+                    "node1": {
+                      "mid": "0000003c",
+                      "title": "Map sourceSets.main to main/src and main/resources (including .png, .gif, .properties, .html, .ttf, .ico; excluding raw .cp1251, .svg, .bmp, and static appinfo.properties) and sourceSets.test to main/test to preserve the current directory layout. Resolve dependencies from mavenCentral(): xmlenc:xmlenc:0.52, com.itextpdf:itextpdf:5.0.2, junit:junit:4.13.2 (testImplementation), and OS/arch-selected org.eclipse.platform:org.eclipse.swt.\u003cplatform\u003e:3.122.100 (handling Eclipse SWT POM ${osgi.platform} resolution and supporting a -PswtPlatform override). Keep main/lib/swtcalendar.jar via files(...) since it is not published on Maven Central.",
+                      "type": "Note",
+                      "crafted_by": "agent"
+                    },
+                    "node2": {
+                      "mid": "0000003d",
+                      "title": "Current local libraries",
+                      "type": "Data",
+                      "link": "file:main/lib",
+                      "crafted_by": "agent"
+                    },
+                    "node3": {
+                      "mid": "0000003e",
+                      "title": "Replace swtcalendar.jar with SWT\u0027s built-in DateTime calendar widget",
+                      "type": "Task",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "0000003f",
+                            "title": "Keeping files(\"main/lib/swtcalendar.jar\") avoids UI code changes during the build migration; replacing org.vafada.swtcalendar.SWTCalendar in CalendarDialog can be tracked as a separate follow-up if desired.",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "node8": {
+                "mid": "00000040",
+                "title": "Migrate core build, versioning, localization, JAR packaging, and deploy targets",
+                "type": "Step",
+                "crafted_by": "agent",
+                "children": [
+                  {
+                    "node1": {
+                      "mid": "00000041",
+                      "title": "Migrate Ant targets test-build-number-update, update-build-number, init, localize, compile, build, manifest, appinfo, package, deploy, and clean: read main/version.number and main/build.number (auto-incrementing build.number when main/src or main/resources changes), compute buildStamp and English TODAY date; implement localize in Kotlin DSL converting main/resources/**/*.cp1251 to \\uXXXX-escaped .properties without removed JDK native2ascii; generate net/sf/timecult/appinfo.properties overriding the static placeholder; configure jar (timecult.jar) with Built-By, Main-Class, and dynamic Class-Path matching staged lib/ JARs; stage dist/ with timecult.jar, lib/ runtime JARs + license *.txt, and root changelog.txt/gpl.txt; add deploy (copying to deploy.dir) and clean tasks.",
+                      "type": "Note",
+                      "crafted_by": "agent"
+                    },
+                    "node2": {
+                      "mid": "00000042",
+                      "title": "Ant build file",
+                      "type": "Data",
+                      "link": "file:main/build.xml",
+                      "crafted_by": "agent"
+                    },
+                    "node3": {
+                      "mid": "00000043",
+                      "title": "AppInfo resource consumer",
+                      "type": "Data",
+                      "link": "file:main/src/net/sf/timecult/AppInfo.java",
+                      "crafted_by": "agent"
+                    }
+                  }
+                ]
+              },
+              "node9": {
+                "mid": "00000044",
+                "title": "Migrate OS-specific distribution, Windows launcher/installer, and source archive targets",
+                "type": "Step",
+                "crafted_by": "agent",
+                "children": [
+                  {
+                    "node1": {
+                      "mid": "00000045",
+                      "title": "Migrate Ant targets linux-dist, copy-jre, launcher, win-dist, gen-iss-version-info, winsetup, dist, source-package, and all: add Linux-guarded linuxDist creating build/artifacts/${buildStamp}-linux.tar.gz with staged dist/, main/timecult.ico, and main/linux/timecult.sh (mode 0555) under TimeCult-${major}.${minor}/; add Windows-guarded copyJre, launcher (Launch4j using main/launch4j.xml), winDist (portable zip), genIssVersionInfo (writing version.iss), and winsetup (InnoSetup ISCC on main/timecult-win32.iss), preserving the main/-relative paths expected by launch4j.xml and timecult-win32.iss; add OS-guarded dist aggregate, sourcePackage zipping main/{src,resources,lib,tools,doc} plus root config/Gradle files into build/artifacts/${buildStamp}-src.zip, and all aggregate task.",
+                      "type": "Note",
+                      "crafted_by": "agent"
+                    },
+                    "node2": {
+                      "mid": "00000046",
+                      "title": "Linux launcher script",
+                      "type": "Data",
+                      "link": "file:main/linux/timecult.sh",
+                      "crafted_by": "agent"
+                    },
+                    "node3": {
+                      "mid": "00000047",
+                      "title": "Windows Launch4j config",
+                      "type": "Data",
+                      "link": "file:main/launch4j.xml",
+                      "crafted_by": "agent"
+                    },
+                    "node4": {
+                      "mid": "00000048",
+                      "title": "Windows InnoSetup script",
+                      "type": "Data",
+                      "link": "file:main/timecult-win32.iss",
+                      "crafted_by": "agent"
+                    }
+                  }
+                ]
+              },
+              "node10": {
+                "mid": "00000049",
+                "title": "Migrate Javadoc, DocMC/AurigaDoc manual generation, and upload targets",
+                "type": "Step",
+                "crafted_by": "agent",
+                "children": [
+                  {
+                    "node1": {
+                      "mid": "0000004a",
+                      "title": "Migrate Ant targets javadoc, dm2help, doc, and upload-doc: configure javadoc over main/src with windowTitle \"TimeCult\" and copyright footer; implement dm2help and doc tasks running main/tools/docmc.jar over main/doc/manual/**/*.dm to XML, copying .css/.png, invoking com.aurigalogic.aurigadoc.cmdline.Converter (via aurigadoc.dir), copying table_of_content.html to index.html, and cleaning temp output; implement uploadDoc uploading generated docs to SourceForge via SFTP/SCP using sf.user and sf.pass.",
+                      "type": "Note",
+                      "crafted_by": "agent"
+                    },
+                    "node2": {
+                      "mid": "0000004b",
+                      "title": "Manual documentation sources",
+                      "type": "Data",
+                      "link": "file:main/doc/manual",
+                      "crafted_by": "agent"
+                    }
+                  }
+                ]
+              },
+              "node11": {
+                "mid": "0000004c",
+                "title": "Update VCS ignore rules and verify build, test, and packaging parity with Ant",
+                "type": "Step",
+                "crafted_by": "agent",
+                "children": [
+                  {
+                    "node1": {
+                      "mid": "0000004d",
+                      "title": "Update .gitignore for .gradle/ and root build/ while keeping main/build.xml intact during transition. Verify end-to-end with ./gradlew clean check test packageApp linuxDist sourcePackage javadoc, confirming WorkspaceTest passes, timetracker_ru.properties and appinfo.properties are generated properly, timecult.jar manifest/classpath resolves Maven Central JARs cleanly, and produced archives match Ant outputs.",
+                      "type": "Note",
+                      "crafted_by": "agent"
+                    },
+                    "node2": {
+                      "mid": "0000004e",
+                      "title": "Unit test suite",
+                      "type": "Data",
+                      "link": "file:main/test/net/sf/timecult/test/core/WorkspaceTest.java",
+                      "crafted_by": "agent"
+                    },
+                    "node3": {
+                      "mid": "0000004f",
+                      "title": "Git ignore rules",
+                      "type": "Data",
+                      "link": "file:.gitignore",
+                      "crafted_by": "agent"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
         }
       }
     ]
