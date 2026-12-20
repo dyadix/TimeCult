@@ -3,6 +3,8 @@
 /.idea/workspace.xml
 
 # Project exclude paths
+/.gradle/
+/build/
 /main/build/
 /main/dist/
 /out/production/main/

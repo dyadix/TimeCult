@@ -188,7 +188,7 @@
             <attribute name="Built-By" value="rvishnyakov"/>
             <attribute name="Main-Class" value="net.sf.timecult.TimeTracker"/>
             <attribute name="Class-Path"
-                       value="lib/swt.jar lib/swtcalendar.jar lib/xmlenc-0.52.jar lib/iText-5.0.2.jar"/>
+                       value="lib/swt.jar lib/xmlenc-0.52.jar lib/iText-5.0.2.jar"/>
         </manifest>
     </target>
 
