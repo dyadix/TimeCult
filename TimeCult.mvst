@@ -1,0 +1,404 @@
+{
+  "version": "1.3",
+  "uid": "ccbc7016-8723-489c-b22a-efe2066a38a1",
+  "root": {
+    "mid": "00000000",
+    "title": "TimeCult Application",
+    "type": "Project",
+    "children": [
+      {
+        "node9": {
+          "mid": "0000002d",
+          "title": "Architecture",
+          "children": [
+            {
+              "node1": {
+                "mid": "00000001",
+                "title": "Application Controller \u0026 Core",
+                "crafted_by": "agent",
+                "children": [
+                  {
+                    "node1": {
+                      "mid": "00000002",
+                      "title": "TimeTracker",
+                      "type": "Data",
+                      "link": "file:main/src/net/sf/timecult/TimeTracker.java",
+                      "crafted_by": "agent",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "00000003",
+                            "title": "Top-level singleton controller and main() entry point; coordinates workspace lifecycle, UI manager, configuration, autosave, file locking, idle tracking, local clipboard cut/paste, and logging.",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    },
+                    "node2": {
+                      "mid": "00000004",
+                      "title": "Core Helpers \u0026 Localization",
+                      "type": "Data",
+                      "link": "file:main/src/net/sf/timecult",
+                      "crafted_by": "agent",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "00000005",
+                            "title": "AppInfo (version/build metadata), PlatformUtil (OS detection), and ResourceHelper (i18n ResourceBundle loading for en, de, fr, ru).",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "node2": {
+                "mid": "00000006",
+                "title": "Domain Model",
+                "link": "file:main/src/net/sf/timecult/model",
+                "crafted_by": "agent",
+                "children": [
+                  {
+                    "node1": {
+                      "mid": "00000007",
+                      "title": "Workspace \u0026 Project Hierarchy",
+                      "type": "Data",
+                      "link": "file:main/src/net/sf/timecult/model/Workspace.java",
+                      "crafted_by": "agent",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "00000008",
+                            "title": "Workspace extends Project as the single model access point; manages nested Projects, Tasks, Activities, IdleTask, TaskStatus, WaitReason, and WorkspaceSettings, broadcasting WorkspaceEvents to WorkspaceListeners.",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    },
+                    "node2": {
+                      "mid": "00000009",
+                      "title": "Time Log, Filters \u0026 Totals",
+                      "type": "Data",
+                      "link": "file:main/src/net/sf/timecult/model/TimeLog.java",
+                      "crafted_by": "agent",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "0000000a",
+                            "title": "TimeLog stores TimeRecord entries (Duration, start time, notes); TimeRecordFilter, TimeRecordFilterFactory, CustomFilterList, and TotalsCalculator/Totals handle period filtering and summary aggregation.",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    },
+                    "node3": {
+                      "mid": "0000000b",
+                      "title": "In-Memory Storage",
+                      "type": "Data",
+                      "link": "file:main/src/net/sf/timecult/model/mem",
+                      "crafted_by": "agent",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "0000000c",
+                            "title": "In-memory container implementations (MemContainerFactory, MemProjectContainer, MemTaskContainer, MemTimeLog, LocalIdGenerator) backing the workspace.",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "node3": {
+                "mid": "0000000d",
+                "title": "Stopwatch \u0026 Time Measurement",
+                "link": "file:main/src/net/sf/timecult/stopwatch",
+                "crafted_by": "agent",
+                "children": [
+                  {
+                    "node1": {
+                      "mid": "0000000e",
+                      "title": "Stopwatch",
+                      "type": "Data",
+                      "link": "file:main/src/net/sf/timecult/stopwatch/Stopwatch.java",
+                      "crafted_by": "agent",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "0000000f",
+                            "title": "TimerTask-based interval timer (500 ms tick) supporting count-up and countdown (Pomodoro) modes, start/pause/resume/stop, and StopwatchEvent/StopwatchListener notifications for task and idle tracking.",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "node4": {
+                "mid": "00000010",
+                "title": "Workspace Persistence \u0026 Locking",
+                "link": "file:main/src/net/sf/timecult/io",
+                "crafted_by": "agent",
+                "children": [
+                  {
+                    "node1": {
+                      "mid": "00000011",
+                      "title": "XML Serialization",
+                      "type": "Data",
+                      "link": "file:main/src/net/sf/timecult/io/WorkspaceReader.java",
+                      "crafted_by": "agent",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "00000012",
+                            "title": "WorkspaceReader (SAX parser with legacy version upgrade detection) and WorkspaceXMLWriter (streaming XML output via xmlenc) load and save .tmt workspace files using WorkspaceXMLElements.",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    },
+                    "node2": {
+                      "mid": "00000013",
+                      "title": "Autosave \u0026 File Locking",
+                      "type": "Data",
+                      "link": "file:main/src/net/sf/timecult/io/AutosaveManager.java",
+                      "crafted_by": "agent",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "00000014",
+                            "title": "AutosaveManager schedules periodic saves (30 s default) when enabled; FileLockManager locks open workspace files to prevent concurrent writes.",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "node5": {
+                "mid": "00000015",
+                "title": "Configuration \u0026 Preferences",
+                "link": "file:main/src/net/sf/timecult/conf",
+                "crafted_by": "agent",
+                "children": [
+                  {
+                    "node1": {
+                      "mid": "00000016",
+                      "title": "ConfigurationManager",
+                      "type": "Data",
+                      "link": "file:main/src/net/sf/timecult/conf/ConfigurationManager.java",
+                      "crafted_by": "agent",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "00000017",
+                            "title": "Loads and persists window bounds, sash weights, column widths, timer position, recent files, and preferences to timecult.xml (~/.timecult or %APPDATA%\\TimeCult).",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    },
+                    "node2": {
+                      "mid": "00000018",
+                      "title": "AppPreferences",
+                      "type": "Data",
+                      "link": "file:main/src/net/sf/timecult/conf/AppPreferences.java",
+                      "crafted_by": "agent",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "00000019",
+                            "title": "Singleton holding runtime settings (autosave, hide when minimized, auto-open recent file, hide closed items, notifications, time record editing) with AppPreferencesListener change events.",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "node6": {
+                "mid": "0000001a",
+                "title": "SWT Desktop UI",
+                "link": "file:main/src/net/sf/timecult/ui",
+                "crafted_by": "agent",
+                "children": [
+                  {
+                    "node1": {
+                      "mid": "0000001b",
+                      "title": "UI Manager \u0026 Abstraction",
+                      "type": "Data",
+                      "link": "file:main/src/net/sf/timecult/ui/swt/SWTUIManager.java",
+                      "crafted_by": "agent",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "0000001c",
+                            "title": "GenericUIManager defines the toolkit-agnostic UI contract implemented by SWTUIManager, managing the SWT Display loop, SplashScreen, dialogs, and autosave callbacks.",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    },
+                    "node2": {
+                      "mid": "0000001d",
+                      "title": "Main Window \u0026 Core Views",
+                      "type": "Data",
+                      "link": "file:main/src/net/sf/timecult/ui/swt/SWTMainWindow.java",
+                      "crafted_by": "agent",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "0000001e",
+                            "title": "SWTMainWindow composes SWTMainMenu, SWTMainToolBar, TrayMenu, SWTProjectTreeView, AdvancedTimeFilterView, SWTMainTabFolder (SWTTimeLogTableView, SWTTotalsTableView, SWTDetailsView), and SWTStatusLine.",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    },
+                    "node3": {
+                      "mid": "0000001f",
+                      "title": "Timer Window \u0026 System Tray",
+                      "type": "Data",
+                      "link": "file:main/src/net/sf/timecult/ui/swt/timer",
+                      "crafted_by": "agent",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "00000020",
+                            "title": "SWTTimerWindow renders active task and Pomodoro timers with LCD font, SWTTimerToolBar, SWTNotesDialog, animated TimerTrayImage, and TimerTrayMenu.",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    },
+                    "node4": {
+                      "mid": "00000021",
+                      "title": "Dialogs, Notifications \u0026 Help",
+                      "type": "Data",
+                      "link": "file:main/src/net/sf/timecult/ui/swt",
+                      "crafted_by": "agent",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "00000022",
+                            "title": "DialogFactory and item/time-log edit dialogs, TaskListView (filtered task list), FindDialog, CalendarDialog, PreferencesDialog, fade-in NotificationManager/NotificationWindow, and built-in HelpWindow.",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "node7": {
+                "mid": "00000023",
+                "title": "Reporting \u0026 Export",
+                "crafted_by": "agent",
+                "children": [
+                  {
+                    "node1": {
+                      "mid": "00000024",
+                      "title": "Time Sheets",
+                      "type": "Data",
+                      "link": "file:main/src/net/sf/timecult/ui/report",
+                      "crafted_by": "agent",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "00000025",
+                            "title": "TimeSheet, TimeSheetHelper, and TimeSheetDialog calculate and present multi-day/weekly time summaries across projects and tasks.",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    },
+                    "node2": {
+                      "mid": "00000026",
+                      "title": "CSV \u0026 PDF Exporters",
+                      "type": "Data",
+                      "link": "file:main/src/net/sf/timecult/export",
+                      "crafted_by": "agent",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "00000027",
+                            "title": "CSVExporter writes filtered time log entries to CSV; PdfTaskListExporter generates status- and flag-grouped task lists as PDFs using iText.",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "node8": {
+                "mid": "00000028",
+                "title": "Utilities, Resources \u0026 Build",
+                "crafted_by": "agent",
+                "children": [
+                  {
+                    "node1": {
+                      "mid": "00000029",
+                      "title": "Utility Classes",
+                      "type": "Data",
+                      "link": "file:main/src/net/sf/timecult/util",
+                      "crafted_by": "agent",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "0000002a",
+                            "title": "Formatter, QuoteTimeFormatter, LinkHelper, ObjectInfoHelper, and StringHelper provide duration/date formatting and display helpers.",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    },
+                    "node2": {
+                      "mid": "0000002b",
+                      "title": "Build, Resources \u0026 Tests",
+                      "type": "Data",
+                      "link": "file:main/build.xml",
+                      "crafted_by": "agent",
+                      "children": [
+                        {
+                          "node1": {
+                            "mid": "0000002c",
+                            "title": "Ant build (main/build.xml, Java 17) packaging SWT, swtcalendar, xmlenc, and iText; localized bundles, icons, and fonts in main/resources; user manuals in main/doc; JUnit tests in main/test.",
+                            "type": "Note",
+                            "crafted_by": "agent"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
